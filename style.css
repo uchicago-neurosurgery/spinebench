@@ -8,3 +8,5 @@ html{scroll-behavior:smooth;scroll-padding-top:20px}button,input,select{font:inh
 .reference-example{display:block;width:100%;height:auto;max-height:440px;object-fit:contain;background:#111}.intro-references{font-size:13px;margin-top:24px}.intro-references li{margin-bottom:12px;overflow-wrap:anywhere}.intro-references summary{cursor:pointer;font-size:14px}
 
 .author-list{margin-top:1.5rem}.affiliations{margin-top:1.25rem}.image-credit{font-size:1rem;line-height:1.6;margin:1.25rem auto;max-width:42rem}.author-emails{display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem 1.25rem;font-size:1rem}.author-emails a{overflow-wrap:anywhere}.corresponding-author{font-size:.875rem;margin-top:.6rem}.button-emoji{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:1.15rem}.public-task-list li{margin-bottom:.75rem}#introduction .content{text-align:left}
+
+.circle-example{display:block;width:100%;height:auto;max-height:280px;object-fit:contain}

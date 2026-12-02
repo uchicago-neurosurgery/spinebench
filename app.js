@@ -9,11 +9,11 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('Result data unavailable');retu
 
 const examples={
 cervical_lordosis:{why:'Quantifies regional cervical alignment and lordosis.',box:"670 300 270 275",note:""},
-t1_slope:{why:'Describes cervicothoracic orientation, which is associated with cervical lordosis.',box:"925 225 170 210",note:"Schematic detail of the T1 endplate and horizontal reference. T1 = first thoracic vertebra."},
+t1_slope:{why:'Describes cervicothoracic orientation, which is associated with cervical lordosis.',crop:"t1-slope-circle.svg",note:"Circular crop of the reviewed radiograph. Cyan marks the T1 superior endplate; yellow marks horizontal. T1 = first thoracic vertebra."},
 sva:{why:'Measures global sagittal alignment. Greater anterior displacement is associated with worse health-related quality of life in adult spinal deformity.',box:"1235 565 270 275",note:"SVA = sagittal vertical axis."},
 pelvic_tilt:{why:'Captures pelvic rotation and compensatory retroversion.',box:"1110 830 270 275",note:"PT = pelvic tilt."},
 pelvic_incidence:{why:'Describes pelvic anatomy and its relationship to lumbar lordosis.',box:"1110 830 270 275",note:"Shared pelvic landmarks are illustrated; the blue angle in this figure depicts pelvic tilt, not pelvic incidence. PI = pelvic incidence."},
-lumbar_lordosis:{why:'Quantifies lumbar sagittal curvature. Its relationship with pelvic incidence is associated with disability in adult spinal deformity.',box:"910 685 220 300",note:"Schematic detail of lumbar curvature; this is an anatomical illustration, not an annotated lumbar-lordosis measurement. LL = lumbar lordosis; L1 = first lumbar vertebra; S1 = first sacral vertebra."},
+lumbar_lordosis:{why:'Quantifies lumbar sagittal curvature. Its relationship with pelvic incidence is associated with disability in adult spinal deformity.',crop:"lumbar-lordosis-circle.svg",note:"Circular crop of the reviewed radiograph. Cyan marks the superior endplates of L1 and S1. LL = lumbar lordosis; L1 = first lumbar vertebra; S1 = first sacral vertebra."},
 mscc_mri:{why:'Measures focal spinal cord narrowing relative to adjacent normal cord diameters.',box:"1115 300 270 275",note:"MSCC = maximum spinal cord compression; MRI = magnetic resonance imaging."},
 ct_hu:{why:'Provides an opportunistic assessment of trabecular bone quality. The region avoids cortex, endplates, focal lesions, and artifacts.',box:"540 565 275 270",note:"CT = computed tomography; HU = Hounsfield units; L1 = first lumbar vertebra."}
 };
@@ -23,7 +23,7 @@ const id=b.dataset.example,panel=$('#task-example');openExample=openExample===id
 document.querySelectorAll('[data-example]').forEach(x=>x.setAttribute('aria-expanded',String(x.dataset.example===openExample)));
 panel.hidden=!openExample;if(!openExample)return;
 const t=tasks[id],e=examples[id];
-panel.innerHTML=`<figure><svg viewBox="${e.box}" role="img" aria-label="${t.title}: detail from the manuscript figure"><image href="manuscript-image1.png" width="2048" height="1229"/></svg><figcaption>Detail from the manuscript overview. C = cervical; T = thoracic; L = lumbar; S = sacral vertebrae. ${e.note||''}</figcaption></figure><div><div class="example-heading"><h3>${t.title}</h3><button class="text-button" id="close-example">Close ×</button></div><p>${t.description}</p><p><strong>Why it matters.</strong> ${e.why}</p><button id="example-results" class="secondary">View this task’s results</button></div>`;
+panel.innerHTML=`<figure>${e.crop ? `<img class="circle-example" src="${e.crop}" alt="${t.title}: circular radiograph crop with reviewed landmarks">` : `<svg viewBox="${e.box}" role="img" aria-label="${t.title}: detail from the manuscript figure"><image href="manuscript-image1.png" width="2048" height="1229"/></svg>`}<figcaption>${e.crop ? '' : 'Detail from the manuscript overview. C = cervical; T = thoracic; L = lumbar; S = sacral vertebrae. '}${e.note||''}</figcaption></figure><div><div class="example-heading"><h3>${t.title}</h3><button class="text-button" id="close-example">Close ×</button></div><p>${t.description}</p><p><strong>Why it matters.</strong> ${e.why}</p><button id="example-results" class="secondary">View this task’s results</button></div>`;
 $('#close-example').onclick=()=>{panel.hidden=true;openExample=null;b.setAttribute('aria-expanded','false');b.focus()};
 $('#example-results').onclick=()=>{if(data){choose(id);$('#leaderboard').scrollIntoView()}};
 });
